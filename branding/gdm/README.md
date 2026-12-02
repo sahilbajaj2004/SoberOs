@@ -1,0 +1,2 @@
+# GDM branding
+Use the supported org.gnome.login-screen logo setting rather than patching GNOME Shell resources. The default GDM background and authentication controls remain unchanged. Verify the logo renders on the target GNOME version in a disposable VM. The GDM dconf profile must include system-db:gdm; preserve existing profile entries. Run dconf update after installing the configuration. Do not restart GDM from an active desktop session because it terminates sessions.
