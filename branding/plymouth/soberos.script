@@ -1,0 +1,49 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+logo = Image("logo.png");
+w = Window.GetWidth();
+h = Window.GetHeight();
+scale = Math.Min(1, w * 0.65 / logo.GetWidth());
+logo = logo.Scale(logo.GetWidth() * scale, logo.GetHeight() * scale);
+mark = Sprite(logo);
+mark.SetX((w - logo.GetWidth()) / 2);
+mark.SetY(h * 0.80 - logo.GetHeight() / 2);
+dots = [];
+for (i = 0; i < 3; i++) {
+  dots[i] = Sprite(Image("dot.png"));
+  dots[i].SetX(w / 2 + (i - 1) * 24 - 6);
+  dots[i].SetY(h * 0.50);
+}
+tick = 0;
+fun refresh() {
+  tick++;
+  for (i = 0; i < 3; i++) {
+    dots[i].SetOpacity(0.25 + 0.75 * (Math.Sin(tick * 0.08 - i * 2) + 1) / 2);
+  }
+}
+Plymouth.SetRefreshFunction(refresh);
+fun normal() {
+  prompt.SetOpacity(0);
+  mark.SetOpacity(1);
+}
+prompt = Sprite();
+prompt.SetZ(100);
+fun password(text, bullets) {
+  stars = "";
+  for (i = 0; i < bullets; i++) stars += "*";
+  img = Image.Text(text + " " + stars, 1, 1, 1);
+  prompt.SetImage(img);
+  prompt.SetX((w - img.GetWidth()) / 2);
+  prompt.SetY(h * 0.58);
+  prompt.SetOpacity(1);
+}
+fun question(text, entry) {
+  img = Image.Text(text + " " + entry, 1, 1, 1);
+  prompt.SetImage(img);
+  prompt.SetX((w - img.GetWidth()) / 2);
+  prompt.SetY(h * 0.58);
+  prompt.SetOpacity(1);
+}
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
