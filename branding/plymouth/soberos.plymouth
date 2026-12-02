@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=SoberOS
+Description=SoberOS black boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/soberos
+ScriptFile=/usr/share/plymouth/themes/soberos/soberos.script
