@@ -1,0 +1,41 @@
+name: Build SoberOS ISO
+on:
+  workflow_dispatch:
+    inputs:
+      kickstart_path:
+        description: Relative path to matching Fedora Workstation live kickstart
+        required: true
+        type: string
+      kickstart_ref:
+        description: Fedora kickstarts branch or commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  iso:
+    runs-on: [self-hosted, linux, x64, soberos-builder]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch upstream kickstarts
+        env:
+          KS_REF: ${{ inputs.kickstart_ref }}
+        run: |
+          git clone https://pagure.io/fedora-kickstarts.git "$RUNNER_TEMP/kickstarts-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C "$RUNNER_TEMP/kickstarts-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" checkout --detach "$KS_REF"
+      - name: Validate and build
+        env:
+          KS_PATH: ${{ inputs.kickstart_path }}
+        run: |
+          export FEDORA_KS="$RUNNER_TEMP/kickstarts-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/$KS_PATH"
+          bash scripts/build.sh --validate-only
+          bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soberos-development-iso
+          path: |
+            output/build-*/**/*.iso
+            output/build-*/**/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
