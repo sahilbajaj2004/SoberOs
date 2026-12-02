@@ -1,0 +1,12 @@
+# Installer acceptance checklist
+- [ ] Installer starts from live ISO without errors.
+- [ ] Product name and version display correctly.
+- [ ] Logo is legible in supported appearance modes.
+- [ ] Language, keyboard and timezone selection work.
+- [ ] Automatic partitioning works on a blank virtual disk.
+- [ ] Manual partitioning and encrypted installation work.
+- [ ] Existing partitions are preserved when explicitly selected for preservation.
+- [ ] UEFI boot and reboot into installed system work.
+- [ ] Fedora repositories and updates remain functional.
+- [ ] Test Windows dual boot using disposable virtual disks only.
+- [ ] Verify installer logs and recovery behavior.
