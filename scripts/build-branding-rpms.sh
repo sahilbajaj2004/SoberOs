@@ -13,7 +13,8 @@ cp "$root/branding/"{soberos-logo.svg,soberos-logo-dark.svg,soberos-logo-light.s
 cp "$root/branding/gdm/90-soberos" "$top/SOURCES/"
 cp "$root/branding/grub/theme.txt" "$top/SOURCES/"
 rsvg-convert "$root/branding/grub/selected.svg" -o "$top/SOURCES/selected.png"
-for pkg in soberos-grub-theme soberos-backgrounds soberos-release soberos-gnome-defaults soberos-desktop soberos-plymouth soberos-logos soberos-gdm-branding; do
+cp "$root/branding/anaconda/soberos.conf" "$top/SOURCES/"
+for pkg in soberos-anaconda-branding soberos-grub-theme soberos-backgrounds soberos-release soberos-gnome-defaults soberos-desktop soberos-plymouth soberos-logos soberos-gdm-branding; do
   rpmbuild --define "_topdir $top" -bb "$root/packages/$pkg/$pkg.spec"
 done
 find "$top/RPMS" -type f -name '*.rpm' -exec cp -t "$root/output/rpms" {} +
