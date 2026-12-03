@@ -1,0 +1,36 @@
+name: Validate SoberOS
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate shell syntax
+        run: find scripts -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+      - name: Validate SVG files
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for p in pathlib.Path('branding').rglob('*.svg'):
+              ET.parse(p)
+              print(p)
+          PY
+  rpm:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    steps:
+      - uses: actions/checkout@v4
+      - run: dnf install -y rpm-build createrepo_c
+      - run: bash scripts/build-release-rpm.sh
+      - run: bash scripts/build-rpm-repo.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soberos-unsigned-rpm-repository
+          path: output/repository/
+          if-no-files-found: error

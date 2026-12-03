@@ -1,0 +1,2 @@
+# SoberOS release package
+Install rpm-build on Fedora and run bash scripts/build-release-rpm.sh from the repository. Test the resulting noarch RPM in a disposable VM using dnf install. The package owns supplemental identity only; it intentionally does not replace Fedora release packages or /etc/os-release. The proposed Genesis codename is not finalized. The existing kickstart writes /etc/soberos/release independently; remove that duplicate writer when integrating the RPM into the ISO. Build and upgrade testing remain pending.

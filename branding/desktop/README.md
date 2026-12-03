@@ -1,0 +1,2 @@
+# SoberOS desktop defaults
+GNOME native dark appearance, purple accent, 24-hour clock, animations and minimize/maximize/close buttons. No shell fork or mandatory extensions. Defaults are not locked. The selected cityscape may be installed as branding/wallpaper/default.jpg once its original artwork and redistribution permission are available. Until then the existing SVG placeholder is used. Test the settings and supported schema keys in Fedora 45 before release. The standalone installer assumes the existing SoberOS placeholder is installed if no JPEG is provided.

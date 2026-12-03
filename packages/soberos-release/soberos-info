@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+printf 'SoberOS 1.0 Development Preview\n'
+printf 'Base: %s\n' "$(grep '^PRETTY_NAME=' /etc/os-release | cut -d= -f2- | tr -d '"')"
+printf 'Kernel: %s\nArchitecture: %s\n' "$(uname -r)" "$(uname -m)"
