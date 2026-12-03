@@ -11,7 +11,9 @@ SVG
 cp "$root/packages/soberos-release/soberos-release" "$root/packages/soberos-release/soberos-info" "$top/SOURCES/"
 bash "$root/scripts/render-branding.sh" "$top/SOURCES"
 cp "$root/branding/plymouth/"{soberos.plymouth,soberos.script} "$top/SOURCES/"
-for pkg in soberos-release soberos-gnome-defaults soberos-desktop soberos-plymouth; do
+cp "$root/branding/"{soberos-logo.svg,soberos-logo-dark.svg,soberos-logo-light.svg} "$top/SOURCES/"
+cp "$root/branding/gdm/90-soberos" "$top/SOURCES/"
+for pkg in soberos-release soberos-gnome-defaults soberos-desktop soberos-plymouth soberos-logos soberos-gdm-branding; do
   rpmbuild --define "_topdir $top" -bb "$root/packages/$pkg/$pkg.spec"
 done
 find "$top/RPMS" -type f -name '*.rpm' -exec cp -t "$root/output/rpms" {} +
