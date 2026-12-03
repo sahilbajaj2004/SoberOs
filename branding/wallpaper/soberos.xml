@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>SoberOS Default</name>
+    <filename>/usr/share/backgrounds/soberos/default.svg</filename>
+    <filename-dark>/usr/share/backgrounds/soberos/default.svg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#101018</pcolor>
+    <scolor>#34205a</scolor>
+  </wallpaper>
+</wallpapers>
